@@ -1,11 +1,11 @@
 'use strict';
 /* Basis Radar — static frontend. No CDN, no build step, vanilla JS + canvas.
-   Data: fetch ../data/snapshot.json (see PLAN.md contract).
+   Data: fetch data/snapshot.json, fallback ../data/snapshot.json (see PLAN.md contract).
    If the snapshot is missing / unparseable / older than 1h, render clearly
    labelled DEMO data and show the DEMO DATA banner. Demo numbers are never
    presented as live data. */
 
-const SNAPSHOT_URL = '../data/snapshot.json';
+const SNAPSHOT_URLS = ['data/snapshot.json', '../data/snapshot.json'];
 const STALE_MS = 60 * 60 * 1000; // 1 hour
 
 /* ---- Labelled demo data (sample only) ---- */
@@ -87,10 +87,10 @@ const signed = (n, digits) => (n == null || !isFinite(n) ? '—' : (n >= 0 ? '+'
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 /* ---- Data loading ---- */
-async function loadSnapshot() {
+/* Try each snapshot location in order; return the first response that is OK. */ async function fetchSnapshot() {   for (const url of SNAPSHOT_URLS) {     const res = await fetch(url, { cache: 'no-store' });     if (res.ok) return res;   }   return null; } async function loadSnapshot() {
   try {
-    const res = await fetch(SNAPSHOT_URL, { cache: 'no-store' });
-    if (!res.ok) return { snapshot: DEMO_SNAPSHOT, isDemo: true, reason: 'HTTP ' + res.status };
+    const res = await fetchSnapshot();
+    if (!res) return { snapshot: DEMO_SNAPSHOT, isDemo: true, reason: 'snapshot not found at ' + SNAPSHOT_URLS.join(' / ') };
     const data = await res.json();
     if (!data || !Array.isArray(data.markets) || data.markets.length === 0) {
       return { snapshot: DEMO_SNAPSHOT, isDemo: true, reason: 'snapshot has no markets' };
