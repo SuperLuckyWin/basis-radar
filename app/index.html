@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Basis Radar — Solana Perp Carry &amp; Basis Terminal</title>
+<meta name="description" content="Solana perpetual carry & basis radar terminal: funding and borrow rates, open interest, basis and carry scores across Jupiter, GMX and Phoenix perp markets, plus a paper-trading carry estimator.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">◉</div>
+    <div>
+      <h1>Basis Radar</h1>
+      <p class="tagline">Find where perp funding pays you to wait — carry &amp; basis radar for Solana perps.</p>
+    </div>
+  </div>
+  <div class="meta" id="data-meta">
+    <div class="meta-row"><span class="meta-label">Updated</span><span id="updated-at" class="meta-value">—</span></div>
+    <div class="meta-row"><span class="meta-label">Source</span><span id="data-source" class="meta-value">—</span></div>
+    <div class="meta-row"><span class="meta-label">Markets</span><span id="market-count" class="meta-value">—</span></div>
+    <div class="meta-row"><span class="meta-label">Feed</span><span id="feed-status" class="meta-value"><span class="dot dot-amber"></span>checking…</span></div>
+  </div>
+</header>
+
+<div id="demo-banner" class="demo-banner" hidden>
+  <strong>DEMO DATA — live feed unavailable</strong>
+  <span>Snapshot <code>../data/snapshot.json</code> is missing or older than 1 hour. All numbers below are labelled sample data for UI demonstration only — <strong>do not trade on them</strong>.</span>
+</div>
+
+<main>
+  <section class="panel" aria-labelledby="opp-heading">
+    <div class="panel-head">
+      <h2 id="opp-heading">Top carry opportunities</h2>
+      <span class="panel-note">Highest carry score · direction shows who pays whom</span>
+    </div>
+    <div id="opportunities" class="opp-grid"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="radar-heading">
+    <div class="panel-head">
+      <h2 id="radar-heading">Radar — Solana perpetuals (Jupiter · GMX · Phoenix)</h2>
+      <span class="panel-note">Click a row for rate history &amp; carry read · click a column header to sort · nulls sort last</span>
+    </div>
+    <div class="table-wrap">
+      <table id="radar-table">
+        <thead>
+          <tr>
+            <th scope="col">Market</th>
+            <th scope="col" class="num sortable" data-sort="fundingRateApr" tabindex="0">Carry / h <span class="sort-hint">↕</span></th>
+            <th scope="col" class="num">Carry APR</th>
+            <th scope="col" class="num sortable" data-sort="openInterestUsd" tabindex="0">Open interest <span class="sort-hint">↕</span></th>
+            <th scope="col" class="num">Mark</th>
+            <th scope="col" class="num">Basis</th>
+            <th scope="col" class="num">24h volume</th>
+            <th scope="col" class="sortable" data-sort="carryScore" tabindex="0">Carry score <span class="sort-hint">↕</span></th>
+            <th scope="col">Pays</th>
+          </tr>
+        </thead>
+        <tbody id="radar-body"></tbody>
+      </table>
+    </div>
+    <p id="table-empty" class="empty" hidden>No markets in this snapshot.</p>
+    <p class="footnote">Carry score 0–100 = percentile rank of |carry APR| across markets that have one. Carry = classic funding rate on GMX (funding &gt; 0 means longs pay shorts) or the long-side borrow rate on Jupiter (both sides pay borrow to the JLP pool — nobody receives funding). Phoenix funding/OI need WebSocket, not yet connected, and show “—”. Basis = (mark − index) / index.</p>
+  </section>
+
+  <section class="panel sim-panel" aria-labelledby="sim-heading">
+    <div class="panel-head">
+      <h2 id="sim-heading">Paper-trading — carry estimator</h2>
+      <span class="panel-note">Estimate only · uses the snapshot carry rate · price move excluded</span>
+    </div>
+    <form id="sim-form" class="sim-form">
+      <label>Market
+        <select id="sim-market"></select>
+      </label>
+      <label>Direction
+        <select id="sim-side">
+          <option value="long">Long</option>
+          <option value="short">Short</option>
+        </select>
+      </label>
+      <label>Notional (USD)
+        <input id="sim-notional" type="number" min="1" step="1" value="10000" required>
+      </label>
+      <label>Hold (hours)
+        <input id="sim-hours" type="number" min="1" max="720" step="1" value="24" required>
+      </label>
+      <button type="submit" class="btn">Estimate funding PnL</button>
+    </form>
+    <div id="sim-result" class="sim-result" aria-live="polite">
+      <p class="sim-placeholder">Pick a market and hold time — the estimator applies the snapshot hourly carry rate, held constant, to your notional. GMX (funding): one side receives, the other pays. Jupiter (borrow): both sides pay borrow to the pool. Phoenix: no rate yet, no estimate.</p>
+    </div>
+    <p class="footnote">Estimate, not a backtest: the carry rate is assumed constant at the snapshot rate and the mark price is assumed unchanged, so the result is funding received/paid (GMX) or borrow cost (Jupiter) only. The full simulator engine (historical funding, fees, drawdown) is not yet connected — this panel will switch to it when it lands.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Basis Radar · Solana Perps &amp; Prediction Markets Hackathon</span>
+  <span id="footer-feed">Feed: checking…</span>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
