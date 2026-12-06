@@ -1,53 +1,18 @@
 # Deploy guide — Basis Radar demo on GitHub Pages
 
-## Status (Dec 4, ~17:15 CST)
+## Status (Dec 6, 12:24 CST) — LIVE ✅
 
-- ✅ App verified working on the exact Pages layout (local HTTP serve of the
-  `gh-pages` branch: index 200, `app.js`/`styles.css` 200, snapshot 18
-  markets, 0.6 min old → LIVE, no DEMO banner).
-- ✅ `master` (22170e9) and `gh-pages` (6b1a30a) branches ready locally.
-- ✅ Hourly refresh + deploy workflow ready
-  (`.github/workflows/deploy-pages.yml`, on `master`).
-- ❌ **NOT yet live on GitHub Pages — blocked on repo creation.**
-  No repo named `basis-radar` exists under SuperLuckyWin, and neither
-  credential in this environment can create one:
-  - Fine-grained PAT (`custom.github`): scoped to `token-radar-01` only →
-    `POST /user/repos` returns 403.
-  - GitHub App / MCP (`/opt/hatch/bin/github`): `create_repository` →
-    403 "Resource not accessible by integration"; `push_files` to
-    `SuperLuckyWin.github.io` → 403 as well (App not installed on that
-    repo / no write).
-  - `gh` CLI is not logged in; no `GH_TOKEN` in the environment.
+- ✅ Repo: https://github.com/SuperLuckyWin/basis-radar (public; user created it in their Chrome 10:09 Dec 6; PAT extended to basis-radar, Contents: Read and write).
+- ✅ **Pushed 2026-12-06 ~11:00 CST** (egress outage 09:58–10:41, recovered ~10:54): master commit c65d176 (26 files), gh-pages commit 26e1cc2 (5 files). Push route: Contents API per file — git-database tree creation is 403 for this PAT, and empty-repo blob creation 409s, so the repo was seeded via Contents API first. `data/refresh.sh` lost its +x bit (Contents API writes 644); harmless for the demo.
+- ✅ **Pages on, demo LIVE (verified 2026-12-06 12:23 CST)**: https://superluckywin.github.io/basis-radar/ — no DEMO banner, FEED green LIVE dot, MARKETS 18, UPDATED 6 Dec 12:23, snapshot generatedAt 2026-12-06T04:23:05Z (about 1 minute old, real data: WLD-PERP -90.0%, ZEC-PERP +88.8%, DOGE-PERP -73.2%).
+- ✅ Workflow file built on master (8306b3e, 12:03) and main (1bf6f78, 12:04), checkout pinned to `ref: master`; manually triggered three times, all green: #1 12:04 (21s), #2 12:14 (22s), #3 12:22 (18s). Only note is a Node.js 20 deprecation warning, no impact.
+- ✅ Two app.js fixes (master only, app/app.js): (a) fetchSnapshot() tries data/snapshot.json first, falls back to ../data/snapshot.json (c04dfcd, 12:13 — fixes the Pages-root 404); (b) DEMO banner hidden via style.display = isDemo ? '' : 'none' (25f0943, 12:22 — styles.css display:flex was overriding the hidden attribute).
+- ✅ Local clone re-synced to remote (2026-12-06 12:28, after user approval): local master had diverged (Contents API pushes built a separate history, no common ancestor), so local was reset --hard to origin/master 95fe962 and gh-pages to 1f21ebb. The discarded local commits (6051f14 etc.) only held file content already on remote; demo verified unaffected.
+- ⏳ Next: record video 12-07, submit 12-08; deadline 2026-12-09 05:00 CST.
 
-## The one user action needed (about 1 minute, in a browser)
+## Done — no user action needed
 
-**Option A (preferred): create the repo.**
-1. Open https://github.com/new — Repository name: `basis-radar`,
-   Description: `Basis Radar — Solana perp carry & basis radar terminal`,
-   Public, do NOT tick "Add a README" (the repo already has one).
-2. Tell the main session it's created. Then, from this workspace:
-   ```bash
-   cd ~/workspace/hackathons/solana-perps-2026
-   git remote add origin https://github.com/SuperLuckyWin/basis-radar.git
-   git push -u origin master gh-pages
-   ```
-   (Push needs a credential with write on the new repo — extend the
-   fine-grained PAT's repository access to `basis-radar`, or install the
-   Muse GitHub App on it, first.)
-3. Enable Pages: repo → Settings → Pages → Build and deployment →
-   Source: **Deploy from a branch**, Branch: `gh-pages`, Folder: `/ (root)`.
-4. The hourly workflow (already on `master`) then keeps the snapshot fresh
-   and redeploys automatically. First run can be triggered manually:
-   repo → Actions → "Refresh snapshot and deploy demo" → Run workflow.
-
-**Option B (no new repo): deploy into the user site repo.**
-Push the same two branches' content into `SuperLuckyWin.github.io` under
-`basis-radar/` (app at `basis-radar/app/`, snapshot at
-`basis-radar/data/snapshot.json`). Needs write access to that repo first
-— the App currently 403s there, so the user must install the Muse GitHub
-App on `SuperLuckyWin.github.io` (or extend the PAT). Demo URL would be
-https://superluckywin.github.io/basis-radar/app/ — this is the URL
-currently written in README.md/SUBMISSION.md as a placeholder.
+Repo created, Pages on, demo LIVE (see Status above). The hourly workflow keeps the snapshot fresh and redeploys automatically; its first runs were triggered manually and all passed.
 
 ## Expected live URLs (Option A)
 
