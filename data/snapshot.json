@@ -1,0 +1,1484 @@
+{
+  "generatedAt": "2026-12-04T09:11:17.559Z",
+  "generatedAtUnix": 1796375467,
+  "source": "Jupiter Perps official API (perps-api.jup.ag/v1); GMX on Solana official API (solana.gmxapi.io/v1 pairs + rates); Phoenix public REST (perp-api.phoenix.trade candles); spot via CoinGecko free API",
+  "marketCount": 18,
+  "venueSummary": {
+    "GMX": {
+      "markets": 12,
+      "volume24hUsd": 267474468.79,
+      "openInterestUsd": 124349278.86
+    },
+    "Jupiter": {
+      "markets": 3,
+      "volume24hUsd": 1448505482.56,
+      "openInterestUsd": 65074109.75
+    },
+    "Phoenix": {
+      "markets": 3,
+      "volume24hUsd": 77012200.65,
+      "openInterestUsd": 0
+    }
+  },
+  "venueErrors": {},
+  "fundingHistoryCoverageHours": 72,
+  "fundingHistoryNote": "GMX funding history is real hourly data from the GMX indexer (/rates, up to ~13 days; last 72h embedded per market, full series in funding-history.json). /rates covers 67 crypto markets only — FX/metal/RWA pairs have no indexer history and accumulate from snapshots. Jupiter borrow-rate history is accumulated from live snapshots starting 2026-12-02 (only 3 point(s) so far). Phoenix has no reachable funding-history source from this sandbox. No historical values are fabricated.",
+  "excluded": {
+    "Drift": "EXCLUDED — dead since the 2026-04-01 exploit (~$285-295M drained); on-chain state frozen, team moved to Velocity.",
+    "Velocity": "SKIPPED — private beta, OI ~$95k, no public market-data API."
+  },
+  "markets": [
+    {
+      "symbol": "SOL-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "6UU9sF5fryafHDYPcmVcV7ucfnYs6iMVcvb8p7SBQgTc",
+      "tickerId": "SOL/USD[USDC-USDC]",
+      "markPrice": 66.801585,
+      "indexPrice": 66.92,
+      "spotPrice": 66.92,
+      "spotSource": "coingecko",
+      "basisBps": -17.7,
+      "fundingRateHourly": 0.000039941952219719994,
+      "fundingRateApr": 34.99,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": -0.00006418917282510001,
+      "netRateShortHourly": 0.00004455243335888067,
+      "carryRateHourly": 0.000039941952219719994,
+      "carryRateApr": 34.99,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 1364151.66,
+      "openInterestLongUsd": 719326.84,
+      "openInterestShortUsd": 644824.83,
+      "openInterestBase": 20420.947556,
+      "volume24hUsd": 33335536.5,
+      "fundingHistory": [
+        {
+          "ts": 1796119200,
+          "rate": 0.000012098006011764
+        },
+        {
+          "ts": 1796122800,
+          "rate": 0.000011988023174963999
+        },
+        {
+          "ts": 1796126400,
+          "rate": 0.000011939545190376001
+        },
+        {
+          "ts": 1796130000,
+          "rate": 0.000011932305100632001
+        },
+        {
+          "ts": 1796133600,
+          "rate": 0.000011045774091672
+        },
+        {
+          "ts": 1796137200,
+          "rate": 0.000010784942535420001
+        },
+        {
+          "ts": 1796140800,
+          "rate": 0.000010773371746727998
+        },
+        {
+          "ts": 1796144400,
+          "rate": 0.000010620746549352
+        },
+        {
+          "ts": 1796148000,
+          "rate": 0.000010482237358776
+        },
+        {
+          "ts": 1796151600,
+          "rate": 0.000010469026455047999
+        },
+        {
+          "ts": 1796155200,
+          "rate": 0.000010469026455047999
+        },
+        {
+          "ts": 1796158800,
+          "rate": 0.000010469026455047999
+        },
+        {
+          "ts": 1796162400,
+          "rate": 0.000010263970535148
+        },
+        {
+          "ts": 1796166000,
+          "rate": 0.000010262144160756
+        },
+        {
+          "ts": 1796169600,
+          "rate": 0.000010262144160756
+        },
+        {
+          "ts": 1796173200,
+          "rate": 0.000010262144160756
+        },
+        {
+          "ts": 1796176800,
+          "rate": 0.000010261755907956003
+        },
+        {
+          "ts": 1796180400,
+          "rate": 0.000010243717378920002
+        },
+        {
+          "ts": 1796184000,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796187600,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796191200,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796194800,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796198400,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796202000,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796205600,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796209200,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796212800,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796216400,
+          "rate": 0.000010234797344604
+        },
+        {
+          "ts": 1796220000,
+          "rate": 0.000010233403041888
+        },
+        {
+          "ts": 1796223600,
+          "rate": 0.00001021568254398
+        },
+        {
+          "ts": 1796227200,
+          "rate": 0.00001021568254398
+        },
+        {
+          "ts": 1796252400,
+          "rate": 0.000009638135440992
+        },
+        {
+          "ts": 1796256000,
+          "rate": 0.000009584111670012001
+        },
+        {
+          "ts": 1796259600,
+          "rate": 0.000009595767119544
+        },
+        {
+          "ts": 1796263200,
+          "rate": 0.000009575184750264
+        },
+        {
+          "ts": 1796266800,
+          "rate": 0.000009575184750264
+        },
+        {
+          "ts": 1796270400,
+          "rate": 0.000009575184750264
+        },
+        {
+          "ts": 1796274000,
+          "rate": 0.000007058128375944
+        },
+        {
+          "ts": 1796277600,
+          "rate": 0.000006073629941124
+        },
+        {
+          "ts": 1796281200,
+          "rate": 0.000004985808121476
+        },
+        {
+          "ts": 1796284800,
+          "rate": 0.000004985808121476
+        },
+        {
+          "ts": 1796288400,
+          "rate": 0.0000041133616673039995
+        },
+        {
+          "ts": 1796292000,
+          "rate": 0.0000043034400497159996
+        },
+        {
+          "ts": 1796295600,
+          "rate": 0.0000037496862031680004
+        },
+        {
+          "ts": 1796299200,
+          "rate": 0.000003435361113132
+        },
+        {
+          "ts": 1796302800,
+          "rate": 0.0000055208075220359994
+        },
+        {
+          "ts": 1796306400,
+          "rate": 0.000009280005401088
+        },
+        {
+          "ts": 1796310000,
+          "rate": 0.000012392568542087998
+        },
+        {
+          "ts": 1796313600,
+          "rate": 0.000016288875569088
+        },
+        {
+          "ts": 1796317200,
+          "rate": 0.000017399543541408
+        },
+        {
+          "ts": 1796320800,
+          "rate": 0.000018428071618008
+        },
+        {
+          "ts": 1796324400,
+          "rate": 0.000018952748576963997
+        },
+        {
+          "ts": 1796328000,
+          "rate": 0.000021120076130472
+        },
+        {
+          "ts": 1796331600,
+          "rate": 0.000023255849315771998
+        },
+        {
+          "ts": 1796335200,
+          "rate": 0.000026792270648388
+        },
+        {
+          "ts": 1796338800,
+          "rate": 0.000027958601651724
+        },
+        {
+          "ts": 1796342400,
+          "rate": 0.000029414098720152
+        },
+        {
+          "ts": 1796346000,
+          "rate": 0.000031274780754528004
+        },
+        {
+          "ts": 1796349600,
+          "rate": 0.000032098207674132004
+        },
+        {
+          "ts": 1796353200,
+          "rate": 0.000033768726720192
+        },
+        {
+          "ts": 1796356800,
+          "rate": 0.00003454925077724399
+        },
+        {
+          "ts": 1796360400,
+          "rate": 0.00003624702823098001
+        },
+        {
+          "ts": 1796364000,
+          "rate": 0.000038289443110092
+        },
+        {
+          "ts": 1796367600,
+          "rate": 0.000039402654460632
+        },
+        {
+          "ts": 1796371200,
+          "rate": 0.000039646980725256
+        },
+        {
+          "ts": 1796374800,
+          "rate": 0.00003993805566126
+        }
+      ],
+      "carryScore": 100
+    },
+    {
+      "symbol": "SOL-PERP",
+      "venue": "Jupiter",
+      "marketIndex": null,
+      "mint": "So11111111111111111111111111111111111111112",
+      "markPrice": 66.80606381,
+      "indexPrice": 66.92,
+      "spotPrice": 66.92,
+      "spotSource": "coingecko",
+      "basisBps": -17.03,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000015,
+      "borrowRateShortHourly": 0.000005999999999999999,
+      "borrowRateLongApr": 13.14,
+      "borrowRateShortApr": 5.26,
+      "borrowUtilizationLongPct": 10.65,
+      "borrowUtilizationShortPct": 56.62,
+      "carryRateHourly": 0.000015,
+      "carryRateApr": 13.14,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 41228366.66,
+      "openInterestLongUsd": 33705620.88,
+      "openInterestShortUsd": 7522745.78,
+      "openInterestBase": 617135.096853,
+      "volume24hUsd": 771415668.72,
+      "priceChange24hPct": -8.84766241517576,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000015
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000015
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000015
+        }
+      ],
+      "carryScore": 93
+    },
+    {
+      "symbol": "ETH-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "DAY6Qr1FKgJQFvjJAhFUZUWHzx8UbbbkRmt6G6AYswWG",
+      "tickerId": "ETH/USD[USDC-USDC]",
+      "markPrice": 1545.38525,
+      "indexPrice": 1548.7,
+      "spotPrice": 1548.7,
+      "spotSource": "coingecko",
+      "basisBps": -21.4,
+      "fundingRateHourly": -0.000014114916242999998,
+      "fundingRateApr": -12.36,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": -0.000007258942525532814,
+      "netRateShortHourly": -0.000014114937230748001,
+      "carryRateHourly": -0.000014114916242999998,
+      "carryRateApr": -12.36,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 1005562.28,
+      "openInterestLongUsd": 503520.64,
+      "openInterestShortUsd": 502041.64,
+      "openInterestBase": 650.687119,
+      "volume24hUsd": 24417367,
+      "fundingHistory": [
+        {
+          "ts": 1796119200,
+          "rate": -0.000008859226522571999
+        },
+        {
+          "ts": 1796122800,
+          "rate": -0.000008690564109671999
+        },
+        {
+          "ts": 1796126400,
+          "rate": -0.00000843980247342
+        },
+        {
+          "ts": 1796130000,
+          "rate": -0.000008481317758596
+        },
+        {
+          "ts": 1796133600,
+          "rate": -0.00000871882712748
+        },
+        {
+          "ts": 1796137200,
+          "rate": -0.000008725466437559999
+        },
+        {
+          "ts": 1796140800,
+          "rate": -0.000008844678483084
+        },
+        {
+          "ts": 1796144400,
+          "rate": -0.000009135479365596
+        },
+        {
+          "ts": 1796148000,
+          "rate": -0.000009400198100759998
+        },
+        {
+          "ts": 1796151600,
+          "rate": -0.000009370253671848001
+        },
+        {
+          "ts": 1796155200,
+          "rate": -0.000009403570520099999
+        },
+        {
+          "ts": 1796158800,
+          "rate": -0.00000972210378582
+        },
+        {
+          "ts": 1796162400,
+          "rate": -0.000010014900729264
+        },
+        {
+          "ts": 1796166000,
+          "rate": -0.000010003822291116
+        },
+        {
+          "ts": 1796169600,
+          "rate": -0.000010002040912656
+        },
+        {
+          "ts": 1796173200,
+          "rate": -0.000010002040912656
+        },
+        {
+          "ts": 1796176800,
+          "rate": -0.000010090852323804
+        },
+        {
+          "ts": 1796180400,
+          "rate": -0.000010126884567888
+        },
+        {
+          "ts": 1796184000,
+          "rate": -0.000009914875055892
+        },
+        {
+          "ts": 1796187600,
+          "rate": -0.000009733440245760001
+        },
+        {
+          "ts": 1796191200,
+          "rate": -0.000009614742269472
+        },
+        {
+          "ts": 1796194800,
+          "rate": -0.00000964696248486
+        },
+        {
+          "ts": 1796198400,
+          "rate": -0.000009542349024552
+        },
+        {
+          "ts": 1796202000,
+          "rate": -0.000009530766711107999
+        },
+        {
+          "ts": 1796205600,
+          "rate": -0.000009645861574188
+        },
+        {
+          "ts": 1796209200,
+          "rate": -0.000009484167305592
+        },
+        {
+          "ts": 1796212800,
+          "rate": -0.000009308016550152
+        },
+        {
+          "ts": 1796216400,
+          "rate": -0.000009173172184488
+        },
+        {
+          "ts": 1796220000,
+          "rate": -0.000009201040331868
+        },
+        {
+          "ts": 1796223600,
+          "rate": -0.000009320576090579999
+        },
+        {
+          "ts": 1796227200,
+          "rate": -0.00000934597906434
+        },
+        {
+          "ts": 1796252400,
+          "rate": -0.000009517179995604
+        },
+        {
+          "ts": 1796256000,
+          "rate": -0.00000985174562988
+        },
+        {
+          "ts": 1796259600,
+          "rate": -0.000009879948954864
+        },
+        {
+          "ts": 1796263200,
+          "rate": -0.00000985576643172
+        },
+        {
+          "ts": 1796266800,
+          "rate": -0.00000985576643172
+        },
+        {
+          "ts": 1796270400,
+          "rate": -0.000009940167389844
+        },
+        {
+          "ts": 1796274000,
+          "rate": -0.000010386931328352002
+        },
+        {
+          "ts": 1796277600,
+          "rate": -0.000010664065227996
+        },
+        {
+          "ts": 1796281200,
+          "rate": -0.000010885385877048
+        },
+        {
+          "ts": 1796284800,
+          "rate": -0.000011105022170592
+        },
+        {
+          "ts": 1796288400,
+          "rate": -0.00001164919029876
+        },
+        {
+          "ts": 1796292000,
+          "rate": -0.000011924768349216
+        },
+        {
+          "ts": 1796295600,
+          "rate": -0.00001241076434238
+        },
+        {
+          "ts": 1796299200,
+          "rate": -0.00001269252747072
+        },
+        {
+          "ts": 1796302800,
+          "rate": -0.000012372481352196002
+        },
+        {
+          "ts": 1796306400,
+          "rate": -0.000011902033285343996
+        },
+        {
+          "ts": 1796310000,
+          "rate": -0.000011541060308052003
+        },
+        {
+          "ts": 1796313600,
+          "rate": -0.000011322244701396
+        },
+        {
+          "ts": 1796317200,
+          "rate": -0.000011335205264184001
+        },
+        {
+          "ts": 1796320800,
+          "rate": -0.000011642975101367999
+        },
+        {
+          "ts": 1796324400,
+          "rate": -0.000011835306562788
+        },
+        {
+          "ts": 1796328000,
+          "rate": -0.000011777474899980002
+        },
+        {
+          "ts": 1796331600,
+          "rate": -0.000011606833147176
+        },
+        {
+          "ts": 1796335200,
+          "rate": -0.000011648639617847997
+        },
+        {
+          "ts": 1796338800,
+          "rate": -0.000012012255399672
+        },
+        {
+          "ts": 1796342400,
+          "rate": -0.000012087226499976003
+        },
+        {
+          "ts": 1796346000,
+          "rate": -0.000012449101941432
+        },
+        {
+          "ts": 1796349600,
+          "rate": -0.00001284984511308
+        },
+        {
+          "ts": 1796353200,
+          "rate": -0.000012933482359499998
+        },
+        {
+          "ts": 1796356800,
+          "rate": -0.000013286566336751998
+        },
+        {
+          "ts": 1796360400,
+          "rate": -0.000013720136611824
+        },
+        {
+          "ts": 1796364000,
+          "rate": -0.000013852050857244001
+        },
+        {
+          "ts": 1796367600,
+          "rate": -0.0000140123296746
+        },
+        {
+          "ts": 1796371200,
+          "rate": -0.000014121884019492
+        },
+        {
+          "ts": 1796374800,
+          "rate": -0.000014114937230748001
+        }
+      ],
+      "carryScore": 86
+    },
+    {
+      "symbol": "ETH-PERP",
+      "venue": "Jupiter",
+      "marketIndex": null,
+      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "markPrice": 1545.23855157,
+      "indexPrice": 1548.7,
+      "spotPrice": 1548.7,
+      "spotSource": "coingecko",
+      "basisBps": -22.35,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000014,
+      "borrowRateShortHourly": 0.000005999999999999999,
+      "borrowRateLongApr": 12.26,
+      "borrowRateShortApr": 5.26,
+      "borrowUtilizationLongPct": 11.5,
+      "borrowUtilizationShortPct": 56.62,
+      "carryRateHourly": 0.000014,
+      "carryRateApr": 12.26,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 7422830.22,
+      "openInterestLongUsd": 5854251.83,
+      "openInterestShortUsd": 1568578.39,
+      "openInterestBase": 4803.679157,
+      "volume24hUsd": 243744196.53,
+      "priceChange24hPct": -9.212136499780312,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000013
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000014
+        }
+      ],
+      "carryScore": 71
+    },
+    {
+      "symbol": "BTC-PERP",
+      "venue": "Jupiter",
+      "marketIndex": null,
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "markPrice": 50839.06643298,
+      "indexPrice": 50982,
+      "spotPrice": 50982,
+      "spotSource": "coingecko",
+      "basisBps": -28.04,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000014,
+      "borrowRateShortHourly": 0.000005999999999999999,
+      "borrowRateLongApr": 12.26,
+      "borrowRateShortApr": 5.26,
+      "borrowUtilizationLongPct": 19.32,
+      "borrowUtilizationShortPct": 56.62,
+      "carryRateHourly": 0.000014,
+      "carryRateApr": 12.26,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 16422912.87,
+      "openInterestLongUsd": 13401657.2,
+      "openInterestShortUsd": 3021255.67,
+      "openInterestBase": 323.037263,
+      "volume24hUsd": 433345617.31,
+      "priceChange24hPct": -16.432908905430754,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000016
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000014
+        }
+      ],
+      "carryScore": 79
+    },
+    {
+      "symbol": "BTC-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "Dqq58gS1TgRMDouUbdvhhzc51XXTNHG921WLxH9X2eB8",
+      "tickerId": "BTC/USD[USDC-USDC]",
+      "markPrice": 50838.86,
+      "indexPrice": 50982,
+      "spotPrice": 50982,
+      "spotSource": "coingecko",
+      "basisBps": -28.08,
+      "fundingRateHourly": 0.000013320261834552,
+      "fundingRateApr": 11.67,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": -0.000035466639611256,
+      "netRateShortHourly": 0.000015319800659807473,
+      "carryRateHourly": 0.000013320261834552,
+      "carryRateApr": 11.67,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 1313183.69,
+      "openInterestLongUsd": 702457.01,
+      "openInterestShortUsd": 610726.69,
+      "openInterestBase": 25.830314,
+      "volume24hUsd": 48406496.65,
+      "fundingHistory": [
+        {
+          "ts": 1796119200,
+          "rate": 0.000017123287643999997
+        },
+        {
+          "ts": 1796122800,
+          "rate": 0.000017123287643999997
+        },
+        {
+          "ts": 1796126400,
+          "rate": 0.000017102381493852
+        },
+        {
+          "ts": 1796130000,
+          "rate": 0.00001679627272464
+        },
+        {
+          "ts": 1796133600,
+          "rate": 0.000016605468555119998
+        },
+        {
+          "ts": 1796137200,
+          "rate": 0.000016491744910476
+        },
+        {
+          "ts": 1796140800,
+          "rate": 0.000016358703587028
+        },
+        {
+          "ts": 1796144400,
+          "rate": 0.00001620896253948
+        },
+        {
+          "ts": 1796148000,
+          "rate": 0.000016454556887184
+        },
+        {
+          "ts": 1796151600,
+          "rate": 0.000016315360867296
+        },
+        {
+          "ts": 1796155200,
+          "rate": 0.000016197868326888
+        },
+        {
+          "ts": 1796158800,
+          "rate": 0.000016063231525631998
+        },
+        {
+          "ts": 1796162400,
+          "rate": 0.00001568913935508
+        },
+        {
+          "ts": 1796166000,
+          "rate": 0.000015509769868152
+        },
+        {
+          "ts": 1796169600,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796173200,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796176800,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796180400,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796184000,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796187600,
+          "rate": 0.000015425640534672
+        },
+        {
+          "ts": 1796191200,
+          "rate": 0.00001529211850236
+        },
+        {
+          "ts": 1796194800,
+          "rate": 0.000015348622257972
+        },
+        {
+          "ts": 1796198400,
+          "rate": 0.000015374718446544
+        },
+        {
+          "ts": 1796202000,
+          "rate": 0.000015178639546656
+        },
+        {
+          "ts": 1796205600,
+          "rate": 0.000014791816944539999
+        },
+        {
+          "ts": 1796209200,
+          "rate": 0.000014506989710724
+        },
+        {
+          "ts": 1796212800,
+          "rate": 0.000013715102291868
+        },
+        {
+          "ts": 1796216400,
+          "rate": 0.000012628857150936
+        },
+        {
+          "ts": 1796220000,
+          "rate": 0.000012712240190916
+        },
+        {
+          "ts": 1796223600,
+          "rate": 0.000012704242069908
+        },
+        {
+          "ts": 1796227200,
+          "rate": 0.000012704242069908
+        },
+        {
+          "ts": 1796252400,
+          "rate": 0.000012745126023731998
+        },
+        {
+          "ts": 1796256000,
+          "rate": 0.0000127613173473
+        },
+        {
+          "ts": 1796259600,
+          "rate": 0.000012774291582492
+        },
+        {
+          "ts": 1796263200,
+          "rate": 0.000012774291582492
+        },
+        {
+          "ts": 1796266800,
+          "rate": 0.000012774291582492
+        },
+        {
+          "ts": 1796270400,
+          "rate": 0.000012810295277388001
+        },
+        {
+          "ts": 1796274000,
+          "rate": 0.00001268317730124
+        },
+        {
+          "ts": 1796277600,
+          "rate": 0.000012700106852075999
+        },
+        {
+          "ts": 1796281200,
+          "rate": 0.000012629744746488001
+        },
+        {
+          "ts": 1796284800,
+          "rate": 0.000012632887747295999
+        },
+        {
+          "ts": 1796288400,
+          "rate": 0.000011975797100772
+        },
+        {
+          "ts": 1796292000,
+          "rate": 0.000011783299215024
+        },
+        {
+          "ts": 1796295600,
+          "rate": 0.000011769538402115999
+        },
+        {
+          "ts": 1796299200,
+          "rate": 0.000011311872525899998
+        },
+        {
+          "ts": 1796302800,
+          "rate": 0.000011395623784464
+        },
+        {
+          "ts": 1796306400,
+          "rate": 0.000011564966063663996
+        },
+        {
+          "ts": 1796310000,
+          "rate": 0.000011845171846548
+        },
+        {
+          "ts": 1796313600,
+          "rate": 0.000012185398425276
+        },
+        {
+          "ts": 1796317200,
+          "rate": 0.000011828852072316
+        },
+        {
+          "ts": 1796320800,
+          "rate": 0.000011739206053692
+        },
+        {
+          "ts": 1796324400,
+          "rate": 0.000011558210567796
+        },
+        {
+          "ts": 1796328000,
+          "rate": 0.000011930415272424001
+        },
+        {
+          "ts": 1796331600,
+          "rate": 0.000012598229919455999
+        },
+        {
+          "ts": 1796335200,
+          "rate": 0.000012909268412711999
+        },
+        {
+          "ts": 1796338800,
+          "rate": 0.000012876100852751999
+        },
+        {
+          "ts": 1796342400,
+          "rate": 0.000012831297908652
+        },
+        {
+          "ts": 1796346000,
+          "rate": 0.000012862734171695997
+        },
+        {
+          "ts": 1796349600,
+          "rate": 0.000012725690327100001
+        },
+        {
+          "ts": 1796353200,
+          "rate": 0.000012832175220803999
+        },
+        {
+          "ts": 1796356800,
+          "rate": 0.000012824196539328
+        },
+        {
+          "ts": 1796360400,
+          "rate": 0.000012743995452552
+        },
+        {
+          "ts": 1796364000,
+          "rate": 0.000013021779260088
+        },
+        {
+          "ts": 1796367600,
+          "rate": 0.000012892650094547999
+        },
+        {
+          "ts": 1796371200,
+          "rate": 0.000013247285976216
+        },
+        {
+          "ts": 1796374800,
+          "rate": 0.000013319265068316001
+        }
+      ],
+      "carryScore": 64
+    },
+    {
+      "symbol": "XAU-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "HCEitzjS88T4x3EpZ14EkrcawbhnZdev48a2nQfwAi37",
+      "tickerId": "XAU/USD[USDC-USDC]",
+      "markPrice": 3646.095,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.000011149035563988001,
+      "fundingRateApr": 9.77,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.000011149035563988001,
+      "carryRateApr": 9.77,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 2853892.2,
+      "openInterestLongUsd": 1463352.3,
+      "openInterestShortUsd": 1390539.89,
+      "openInterestBase": 782.725682,
+      "volume24hUsd": 22692238.29,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000010617247452708
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000011149035563988001
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000011149035563988001
+        }
+      ],
+      "carryScore": 57
+    },
+    {
+      "symbol": "USDMXN-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "73LP1hqW5fphVvwX2HrwcHfLce1fLRvS1axH4GqVYNCp",
+      "tickerId": "USD/MXN[USDC-USDC]",
+      "markPrice": 19.84168,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.00000943836878016,
+      "fundingRateApr": 8.27,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.00000943836878016,
+      "carryRateApr": 8.27,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 16072125.03,
+      "openInterestLongUsd": 8083952.84,
+      "openInterestShortUsd": 7988172.19,
+      "openInterestBase": 810018.356869,
+      "volume24hUsd": 31397816.3,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.00000991284981462
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000009438748134156
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.00000943836878016
+        }
+      ],
+      "carryScore": 50
+    },
+    {
+      "symbol": "AUD-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "C54H1AwSVGfFUFSwemcnzXTf6ZnWvDrHMnuqVMRXTH97",
+      "tickerId": "AUD/USD[USDC-USDC]",
+      "markPrice": 0.657405,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000006938362301507999,
+      "fundingRateApr": -6.08,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000006938362301507999,
+      "carryRateApr": -6.08,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 17633993.96,
+      "openInterestLongUsd": 8828802.59,
+      "openInterestShortUsd": 8805191.37,
+      "openInterestBase": 26823638.342202,
+      "volume24hUsd": 22761341.22,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": -0.000007714943553384001
+        },
+        {
+          "ts": 1796371573,
+          "rate": -0.0000069389851942800006
+        },
+        {
+          "ts": 1796375467,
+          "rate": -0.000006938362301507999
+        }
+      ],
+      "carryScore": 43
+    },
+    {
+      "symbol": "XAG-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "F5EW8CrjYkksMvhm8nWBNY9HepUGLLqcXiq5tRftRPX2",
+      "tickerId": "XAG/USD[USDC-USDC]",
+      "markPrice": 43.465,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.000006183691675272,
+      "fundingRateApr": 5.42,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.000006183691675272,
+      "carryRateApr": 5.42,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 1438388.61,
+      "openInterestLongUsd": 736181.33,
+      "openInterestShortUsd": 702207.28,
+      "openInterestBase": 33093.03144,
+      "volume24hUsd": 16443740.06,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000007181603822268
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000006181555648788
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000006183691675272
+        }
+      ],
+      "carryScore": 36
+    },
+    {
+      "symbol": "USDJPY-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "6WAqfHvHPixPNMUUUwK4ZiiUkQXe9X87smprTPR3rPqH",
+      "tickerId": "USD/JPY[USDC-USDC]",
+      "markPrice": 161.04,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000005516992219356,
+      "fundingRateApr": -4.83,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000005516992219356,
+      "carryRateApr": -4.83,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 17607218.87,
+      "openInterestLongUsd": 8846504.47,
+      "openInterestShortUsd": 8760714.39,
+      "openInterestBase": 109334.444021,
+      "volume24hUsd": 5105588.64,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": -0.000006607874003652
+        },
+        {
+          "ts": 1796371573,
+          "rate": -0.000005536768695516
+        },
+        {
+          "ts": 1796375467,
+          "rate": -0.000005516992219356
+        }
+      ],
+      "carryScore": 29
+    },
+    {
+      "symbol": "USDCHF-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "CF5KBpj9C3ZP4UnRBaaMbKghCyFGoUDVqAVfxu1ikZho",
+      "tickerId": "USD/CHF[USDC-USDC]",
+      "markPrice": 0.853595,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.000004226746505472,
+      "fundingRateApr": 3.7,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.000004226746505472,
+      "carryRateApr": 3.7,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 15555974.58,
+      "openInterestLongUsd": 7948963.17,
+      "openInterestShortUsd": 7607011.41,
+      "openInterestBase": 18224069.465872,
+      "volume24hUsd": 16188923.35,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": 0.000004708346065236
+        },
+        {
+          "ts": 1796371573,
+          "rate": 0.000004218478064784
+        },
+        {
+          "ts": 1796375467,
+          "rate": 0.000004226746505472
+        }
+      ],
+      "carryScore": 21
+    },
+    {
+      "symbol": "GBP-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "FNCNNdBKjM2noAsEZsYbTRX2kXT1T4ig1CV2bjXTimAY",
+      "tickerId": "GBP/USD[USDC-USDC]",
+      "markPrice": 1.293135,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000002576441891304,
+      "fundingRateApr": -2.26,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000002576441891304,
+      "carryRateApr": -2.26,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 16151183.79,
+      "openInterestLongUsd": 7979010.36,
+      "openInterestShortUsd": 8172173.43,
+      "openInterestBase": 12489944.043826,
+      "volume24hUsd": 11143926.75,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": -0.0000024956395839
+        },
+        {
+          "ts": 1796371573,
+          "rate": -0.000002576571566004
+        },
+        {
+          "ts": 1796375467,
+          "rate": -0.000002576441891304
+        }
+      ],
+      "carryScore": 14
+    },
+    {
+      "symbol": "EUR-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "DLX3Aa17ebmyRp6Paxe16wn3QYtNVqdNH9AM9ZKLScfy",
+      "tickerId": "EUR/USD[USDC-USDC]",
+      "markPrice": 1.0805125,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000001652948360712,
+      "fundingRateApr": -1.45,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000001652948360712,
+      "carryRateApr": -1.45,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 16945542.58,
+      "openInterestLongUsd": 8455192.89,
+      "openInterestShortUsd": 8490349.7,
+      "openInterestBase": 15682875.103112,
+      "volume24hUsd": 7989219.43,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": -0.000001629716250384
+        },
+        {
+          "ts": 1796371573,
+          "rate": -0.000001652948360712
+        },
+        {
+          "ts": 1796375467,
+          "rate": -0.000001652948360712
+        }
+      ],
+      "carryScore": 7
+    },
+    {
+      "symbol": "SOL-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 66.97,
+      "indexPrice": 66.92,
+      "spotPrice": 66.92,
+      "spotSource": "coingecko",
+      "basisBps": 7.47,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 18317879.53,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+    },
+    {
+      "symbol": "ETH-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 1549.5,
+      "indexPrice": 1548.7,
+      "spotPrice": 1548.7,
+      "spotSource": "coingecko",
+      "basisBps": 5.17,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 10941847.33,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+    },
+    {
+      "symbol": "BTC-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 51151,
+      "indexPrice": 50982,
+      "spotPrice": 50982,
+      "spotSource": "coingecko",
+      "basisBps": 33.15,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 47752473.79,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+    },
+    {
+      "symbol": "NZD-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "EatSc7mNnGBa1VoSq867bZntWJFYFmj51u9X3tCLRLRb",
+      "tickerId": "NZD/USD[USDC-USDC]",
+      "markPrice": 0.5370825,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -2.8905707055600003e-7,
+      "fundingRateApr": -0.25,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -2.8905707055600003e-7,
+      "carryRateApr": -0.25,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 16408061.61,
+      "openInterestLongUsd": 8141442.82,
+      "openInterestShortUsd": 8266618.8,
+      "openInterestBase": 30550356.070128,
+      "volume24hUsd": 27592274.6,
+      "fundingHistory": [
+        {
+          "ts": 1796194942,
+          "rate": -2.86711656768e-7
+        },
+        {
+          "ts": 1796371573,
+          "rate": -2.89111421736e-7
+        },
+        {
+          "ts": 1796375467,
+          "rate": -2.8905707055600003e-7
+        }
+      ],
+      "carryScore": 0
+    }
+  ]
+}
