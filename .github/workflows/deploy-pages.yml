@@ -1,0 +1,48 @@
+# Refresh the live snapshot hourly and deploy the demo to GitHub Pages.
+# Runs on GitHub's runners (direct internet — no sandbox proxy needed).
+# No secrets, no SOL, no spend: only public read-only market-data APIs.
+name: Refresh snapshot and deploy demo
+
+on:
+  schedule:
+    - cron: "15 * * * *" # hourly, keeps the Pages demo LIVE (snapshot goes stale after 1h)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch live snapshot (Jupiter + GMX + Phoenix, CoinGecko spot)
+        run: node data/fetch.mjs
+
+      - name: Commit refreshed snapshot to master
+        run: |
+          git config user.name "basis-radar-bot"
+          git config user.email "actions@github.com"
+          git add data/snapshot.json data/funding-history.json
+          git diff --cached --quiet || { git commit -m "chore: refresh live snapshot [skip ci]"; git push; }
+
+      - name: Stage Pages site (app at root, snapshot at data/)
+        run: |
+          mkdir -p pages/data
+          cp app/index.html app/app.js app/styles.css pages/
+          cp data/snapshot.json pages/data/
+          touch pages/.nojekyll
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./pages
+          publish_branch: gh-pages
