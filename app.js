@@ -146,7 +146,7 @@ function renderMeta() {
   document.getElementById('footer-feed').textContent = isDemo
     ? 'Feed: DEMO DATA — live feed unavailable'
     : 'Feed: live snapshot · ' + (snapshot.source || '');
-  document.getElementById('demo-banner').hidden = !isDemo;
+  document.getElementById('demo-banner').style.display = isDemo ? '' : 'none';
 }
 
 /* ---- Rendering: opportunities ---- */
