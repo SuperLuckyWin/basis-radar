@@ -1,345 +1,59 @@
 {
-  "generatedAt": "2026-12-16T08:00:44.690Z",
-  "generatedAtUnix": 1797408039,
+  "generatedAt": "2026-12-16T18:54:11.208Z",
+  "generatedAtUnix": 1797447248,
   "source": "Jupiter Perps official API (perps-api.jup.ag/v1); GMX on Solana official API (solana.gmxapi.io/v1 pairs + rates); Phoenix public REST (perp-api.phoenix.trade candles); spot via CoinGecko free API",
   "marketCount": 18,
   "venueSummary": {
-    "Jupiter": {
-      "markets": 3,
-      "volume24hUsd": 51694985.76,
-      "openInterestUsd": 43675501.69
-    },
     "GMX": {
       "markets": 12,
-      "volume24hUsd": 365981905.28,
-      "openInterestUsd": 83498997.15
+      "volume24hUsd": 527149809.17,
+      "openInterestUsd": 66349469.43
+    },
+    "Jupiter": {
+      "markets": 3,
+      "volume24hUsd": 140845863,
+      "openInterestUsd": 42096438.97
     },
     "Phoenix": {
       "markets": 3,
-      "volume24hUsd": 13387864.76,
+      "volume24hUsd": 18847106.6,
       "openInterestUsd": 0
     }
   },
   "venueErrors": {},
   "fundingHistoryCoverageHours": 72,
-  "fundingHistoryNote": "GMX funding history is real hourly data from the GMX indexer (/rates, up to ~13 days; last 72h embedded per market, full series in funding-history.json). /rates covers 67 crypto markets only — FX/metal/RWA pairs have no indexer history and accumulate from snapshots. Jupiter borrow-rate history is accumulated from live snapshots starting 2026-12-02 (only 22 point(s) so far). Phoenix has no reachable funding-history source from this sandbox. No historical values are fabricated.",
+  "fundingHistoryNote": "GMX funding history is real hourly data from the GMX indexer (/rates, up to ~13 days; last 72h embedded per market, full series in funding-history.json). /rates covers 67 crypto markets only — FX/metal/RWA pairs have no indexer history and accumulate from snapshots. Jupiter borrow-rate history is accumulated from live snapshots starting 2026-12-02 (only 23 point(s) so far). Phoenix has no reachable funding-history source from this sandbox. No historical values are fabricated.",
   "excluded": {
     "Drift": "EXCLUDED — dead since the 2026-04-01 exploit (~$285-295M drained); on-chain state frozen, team moved to Velocity.",
     "Velocity": "SKIPPED — private beta, OI ~$95k, no public market-data API."
   },
   "markets": [
     {
-      "symbol": "SOL-PERP",
-      "venue": "Jupiter",
-      "marketIndex": null,
-      "mint": "So11111111111111111111111111111111111111112",
-      "markPrice": 55.65303153,
-      "indexPrice": 55.69,
-      "spotPrice": 55.69,
-      "spotSource": "coingecko",
-      "basisBps": -6.64,
-      "fundingRateHourly": null,
-      "fundingRateApr": null,
-      "rateMechanism": "borrow",
-      "borrowRateLongHourly": 0.000014,
-      "borrowRateShortHourly": 0.000005,
-      "borrowRateLongApr": 12.26,
-      "borrowRateShortApr": 4.38,
-      "borrowUtilizationLongPct": 7.34,
-      "borrowUtilizationShortPct": 48.02,
-      "carryRateHourly": 0.000014,
-      "carryRateApr": 12.26,
-      "carryDirection": "both-pay-pool",
-      "openInterestUsd": 25439955.65,
-      "openInterestLongUsd": 20016867.88,
-      "openInterestShortUsd": 5423087.77,
-      "openInterestBase": 457117.158777,
-      "volume24hUsd": 0,
-      "priceChange24hPct": -24.065217611547414,
-      "fundingHistory": [
-        {
-          "ts": 1797167916,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797224401,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.000014
-        }
-      ],
-      "carryScore": 93
-    },
-    {
-      "symbol": "BTC-PERP",
-      "venue": "Jupiter",
-      "marketIndex": null,
-      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
-      "markPrice": 44498.6125306,
-      "indexPrice": 44538,
-      "spotPrice": 44538,
-      "spotSource": "coingecko",
-      "basisBps": -8.84,
-      "fundingRateHourly": null,
-      "fundingRateApr": null,
-      "rateMechanism": "borrow",
-      "borrowRateLongHourly": 0.000014,
-      "borrowRateShortHourly": 0.000005,
-      "borrowRateLongApr": 12.26,
-      "borrowRateShortApr": 4.38,
-      "borrowUtilizationLongPct": 15.45,
-      "borrowUtilizationShortPct": 48.02,
-      "carryRateHourly": 0.000014,
-      "carryRateApr": 12.26,
-      "carryDirection": "both-pay-pool",
-      "openInterestUsd": 14656733.4,
-      "openInterestLongUsd": 11036004.28,
-      "openInterestShortUsd": 3620729.13,
-      "openInterestBase": 329.375065,
-      "volume24hUsd": 43144454.43,
-      "priceChange24hPct": 0.9262017451863903,
-      "fundingHistory": [
-        {
-          "ts": 1797167916,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797224401,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.000014
-        }
-      ],
-      "carryScore": 100
-    },
-    {
-      "symbol": "ETH-PERP",
-      "venue": "Jupiter",
-      "marketIndex": null,
-      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
-      "markPrice": 1393.34082348,
-      "indexPrice": 1394.77,
-      "spotPrice": 1394.77,
-      "spotSource": "coingecko",
-      "basisBps": -10.25,
-      "fundingRateHourly": null,
-      "fundingRateApr": null,
-      "rateMechanism": "borrow",
-      "borrowRateLongHourly": 0.000011999999999999999,
-      "borrowRateShortHourly": 0.000005,
-      "borrowRateLongApr": 10.51,
-      "borrowRateShortApr": 4.38,
-      "borrowUtilizationLongPct": 5.21,
-      "borrowUtilizationShortPct": 48.02,
-      "carryRateHourly": 0.000011999999999999999,
-      "carryRateApr": 10.51,
-      "carryDirection": "both-pay-pool",
-      "openInterestUsd": 3578812.64,
-      "openInterestLongUsd": 2546073.5,
-      "openInterestShortUsd": 1032739.14,
-      "openInterestBase": 2568.512007,
-      "volume24hUsd": 8550531.33,
-      "priceChange24hPct": 2.2005345436830113,
-      "fundingHistory": [
-        {
-          "ts": 1797167916,
-          "rate": 0.000014
-        },
-        {
-          "ts": 1797224401,
-          "rate": 0.000013
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.000013
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.000011999999999999999
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.000011999999999999999
-        }
-      ],
-      "carryScore": 86
-    },
-    {
-      "symbol": "GBP-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "FNCNNdBKjM2noAsEZsYbTRX2kXT1T4ig1CV2bjXTimAY",
-      "tickerId": "GBP/USD[USDC-USDC]",
-      "markPrice": 1.27809,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": -0.00001117755462456,
-      "fundingRateApr": -9.79,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": -0.00001117755462456,
-      "carryRateApr": -9.79,
-      "carryDirection": "short-pays-long",
-      "openInterestUsd": 9543605.06,
-      "openInterestLongUsd": 4677490.6,
-      "openInterestShortUsd": 4866114.46,
-      "openInterestBase": 7467083.744416,
-      "volume24hUsd": 60423687.15,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": -3.3548501663999996e-7
-        },
-        {
-          "ts": 1797287221,
-          "rate": -0.00001105010751366
-        },
-        {
-          "ts": 1797353126,
-          "rate": -0.000011050899520392
-        },
-        {
-          "ts": 1797408039,
-          "rate": -0.00001117755462456
-        }
-      ],
-      "carryScore": 79
-    },
-    {
-      "symbol": "USDMXN-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "73LP1hqW5fphVvwX2HrwcHfLce1fLRvS1axH4GqVYNCp",
-      "tickerId": "USD/MXN[USDC-USDC]",
-      "markPrice": 19.88997,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": -0.000011020539317652,
-      "fundingRateApr": -9.65,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": -0.000011020539317652,
-      "carryRateApr": -9.65,
-      "carryDirection": "short-pays-long",
-      "openInterestUsd": 9647129.8,
-      "openInterestLongUsd": 4821039.25,
-      "openInterestShortUsd": 4826090.55,
-      "openInterestBase": 485024.85442,
-      "volume24hUsd": 25120913.61,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": -0.000011415513384576
-        },
-        {
-          "ts": 1797287221,
-          "rate": -0.000011373592700304
-        },
-        {
-          "ts": 1797353126,
-          "rate": -0.000011078366547671999
-        },
-        {
-          "ts": 1797408039,
-          "rate": -0.000011020539317652
-        }
-      ],
-      "carryScore": 71
-    },
-    {
       "symbol": "BTC-PERP",
       "venue": "GMX",
       "marketIndex": null,
       "poolId": "Dqq58gS1TgRMDouUbdvhhzc51XXTNHG921WLxH9X2eB8",
       "tickerId": "BTC/USD[USDC-USDC]",
-      "markPrice": 44531.675,
-      "indexPrice": 44538,
-      "spotPrice": 44538,
+      "markPrice": 43287.305,
+      "indexPrice": 43305,
+      "spotPrice": 43305,
       "spotSource": "coingecko",
-      "basisBps": -1.42,
-      "fundingRateHourly": 0.000010952940698784,
-      "fundingRateApr": 9.59,
+      "basisBps": -4.09,
+      "fundingRateHourly": -0.000017123287644,
+      "fundingRateApr": -15,
       "fundingIntervalMin": 60,
       "rateMechanism": "funding",
-      "netRateLongHourly": -0.000010944025053408,
-      "netRateShortHourly": -0.000013935212074032136,
-      "carryRateHourly": 0.000010952940698784,
-      "carryRateApr": 9.59,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 565778.48,
-      "openInterestLongUsd": 194513.44,
-      "openInterestShortUsd": 371265.03,
-      "openInterestBase": 12.70508,
-      "volume24hUsd": 15607556.12,
+      "netRateLongHourly": 0.00012887178542576286,
+      "netRateShortHourly": -0.000040277699625744,
+      "carryRateHourly": -0.000017123287644,
+      "carryRateApr": -15,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 431697.23,
+      "openInterestLongUsd": 50632.37,
+      "openInterestShortUsd": 381064.87,
+      "openInterestBase": 9.972837,
+      "volume24hUsd": 6513275.02,
       "fundingHistory": [
-        {
-          "ts": 1797152400,
-          "rate": 0.000016452785961071997
-        },
-        {
-          "ts": 1797156000,
-          "rate": 0.000016375648295160002
-        },
-        {
-          "ts": 1797159600,
-          "rate": 0.000016298386915607997
-        },
-        {
-          "ts": 1797163200,
-          "rate": 0.000016221082589208
-        },
-        {
-          "ts": 1797166800,
-          "rate": 0.000016143778262808
-        },
-        {
-          "ts": 1797170400,
-          "rate": 0.000016066452462984
-        },
-        {
-          "ts": 1797174000,
-          "rate": 0.000015989169610008
-        },
-        {
-          "ts": 1797177600,
-          "rate": 0.000015911865283608
-        },
-        {
-          "ts": 1797181200,
-          "rate": 0.000015834561048504
-        },
-        {
-          "ts": 1797184800,
-          "rate": 0.000015822042016032
-        },
         {
           "ts": 1797188400,
           "rate": 0.000015822042016032
@@ -586,227 +300,50 @@
         },
         {
           "ts": 1797408000,
-          "rate": 0.000010944025053408
+          "rate": 0.00000919382674194
+        },
+        {
+          "ts": 1797411600,
+          "rate": 0.000005384804131584
+        },
+        {
+          "ts": 1797415200,
+          "rate": 0.0000011415525113880002
+        },
+        {
+          "ts": 1797418800,
+          "rate": -0.000004066845682356
+        },
+        {
+          "ts": 1797422400,
+          "rate": -0.000008810159220143999
+        },
+        {
+          "ts": 1797426000,
+          "rate": -0.000013554427586544001
+        },
+        {
+          "ts": 1797429600,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797433200,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797436800,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797440400,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797444000,
+          "rate": -0.000017123287643999997
         }
       ],
-      "carryScore": 64
-    },
-    {
-      "symbol": "USDCAD-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "EERJDS82NSTazRF9jFdCGUTL6tBPg9FXe1yy7jvuS9V7",
-      "tickerId": "USD/CAD[USDC-USDC]",
-      "markPrice": 1.444835,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": 0.000010922803941312,
-      "fundingRateApr": 9.57,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": 0.000010922803941312,
-      "carryRateApr": 9.57,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 7476163,
-      "openInterestLongUsd": 3796039.25,
-      "openInterestShortUsd": 3680123.74,
-      "openInterestBase": 5174406.070799,
-      "volume24hUsd": 7216678.17,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": 0.000003501545671152
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.000011315488463496
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.0000112066648857
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.000010922803941312
-        }
-      ],
-      "carryScore": 57
-    },
-    {
-      "symbol": "AUD-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "C54H1AwSVGfFUFSwemcnzXTf6ZnWvDrHMnuqVMRXTH97",
-      "tickerId": "AUD/USD[USDC-USDC]",
-      "markPrice": 0.640955,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": -0.000010831862390112,
-      "fundingRateApr": -9.49,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": -0.000010831862390112,
-      "carryRateApr": -9.49,
-      "carryDirection": "short-pays-long",
-      "openInterestUsd": 9855593.98,
-      "openInterestLongUsd": 4983174.56,
-      "openInterestShortUsd": 4872419.42,
-      "openInterestBase": 15376421.092473,
-      "volume24hUsd": 50763081.66,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": -0.000001757807299296
-        },
-        {
-          "ts": 1797287221,
-          "rate": -0.000011372804924147999
-        },
-        {
-          "ts": 1797353126,
-          "rate": -0.000011085699417696
-        },
-        {
-          "ts": 1797408039,
-          "rate": -0.000010831862390112
-        }
-      ],
-      "carryScore": 50
-    },
-    {
-      "symbol": "XAG-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "F5EW8CrjYkksMvhm8nWBNY9HepUGLLqcXiq5tRftRPX2",
-      "tickerId": "XAG/USD[USDC-USDC]",
-      "markPrice": 42.445,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": 0.000006349215298212,
-      "fundingRateApr": 5.56,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": 0.000006349215298212,
-      "carryRateApr": 5.56,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 740223.99,
-      "openInterestLongUsd": 363402.33,
-      "openInterestShortUsd": 376821.66,
-      "openInterestBase": 17439.60389,
-      "volume24hUsd": 5758261.27,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": 0.000007066372242996
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.0000074823730702199995
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.0000073343297674799995
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.000006349215298212
-        }
-      ],
-      "carryScore": 43
-    },
-    {
-      "symbol": "USDCHF-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "CF5KBpj9C3ZP4UnRBaaMbKghCyFGoUDVqAVfxu1ikZho",
-      "tickerId": "USD/CHF[USDC-USDC]",
-      "markPrice": 0.8707125,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": 0.00000429933644082,
-      "fundingRateApr": 3.77,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": 0.00000429933644082,
-      "carryRateApr": 3.77,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 9598431.18,
-      "openInterestLongUsd": 4766938.91,
-      "openInterestShortUsd": 4831492.27,
-      "openInterestBase": 11023651.531863,
-      "volume24hUsd": 70846278.27,
-      "fundingHistory": [
-        {
-          "ts": 1797224401,
-          "rate": 0.000003198405677292
-        },
-        {
-          "ts": 1797287221,
-          "rate": 0.000004976038601567999
-        },
-        {
-          "ts": 1797353126,
-          "rate": 0.0000045033184137959996
-        },
-        {
-          "ts": 1797408039,
-          "rate": 0.00000429933644082
-        }
-      ],
-      "carryScore": 36
-    },
-    {
-      "symbol": "WTI-PERP",
-      "venue": "GMX",
-      "marketIndex": null,
-      "poolId": "ZTn3eszWBDc96ryfYdmDZYd6cuaZ8WxfSCSG8GJnQ8d",
-      "tickerId": "WTI/USD[USDC-USDC]",
-      "markPrice": 76.215,
-      "indexPrice": null,
-      "spotPrice": null,
-      "spotSource": null,
-      "basisBps": null,
-      "fundingRateHourly": -0.000002402539536744,
-      "fundingRateApr": -2.1,
-      "fundingIntervalMin": 60,
-      "rateMechanism": "funding",
-      "netRateLongHourly": null,
-      "netRateShortHourly": null,
-      "carryRateHourly": -0.000002402539536744,
-      "carryRateApr": -2.1,
-      "carryDirection": "short-pays-long",
-      "openInterestUsd": 2776951.4,
-      "openInterestLongUsd": 1385449.34,
-      "openInterestShortUsd": 1391502.06,
-      "openInterestBase": 36435.759409,
-      "volume24hUsd": 4503131.13,
-      "fundingHistory": [
-        {
-          "ts": 1797287221,
-          "rate": -0.000002757338457912
-        },
-        {
-          "ts": 1797408039,
-          "rate": -0.000002402539536744
-        }
-      ],
-      "carryScore": 29
+      "carryScore": 93
     },
     {
       "symbol": "ETH-PERP",
@@ -814,66 +351,26 @@
       "marketIndex": null,
       "poolId": "DAY6Qr1FKgJQFvjJAhFUZUWHzx8UbbbkRmt6G6AYswWG",
       "tickerId": "ETH/USD[USDC-USDC]",
-      "markPrice": 1394.1023,
-      "indexPrice": 1394.77,
-      "spotPrice": 1394.77,
+      "markPrice": 1339.15,
+      "indexPrice": 1338.41,
+      "spotPrice": 1338.41,
       "spotSource": "coingecko",
-      "basisBps": -4.79,
-      "fundingRateHourly": 0.000001533119092704,
-      "fundingRateApr": 1.34,
+      "basisBps": 5.53,
+      "fundingRateHourly": -0.000017123287644,
+      "fundingRateApr": -15,
       "fundingIntervalMin": 60,
       "rateMechanism": "funding",
-      "netRateLongHourly": -0.00002186932549914,
-      "netRateShortHourly": 0.0000024047739275306545,
-      "carryRateHourly": 0.000001533119092704,
-      "carryRateApr": 1.34,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 474727.49,
-      "openInterestLongUsd": 289444.09,
-      "openInterestShortUsd": 185283.4,
-      "openInterestBase": 340.525577,
-      "volume24hUsd": 11931570.01,
+      "netRateLongHourly": 0.0001398134271595677,
+      "netRateShortHourly": -0.000029840393257919998,
+      "carryRateHourly": -0.000017123287644,
+      "carryRateApr": -15,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 207713.79,
+      "openInterestLongUsd": 22663.55,
+      "openInterestShortUsd": 185050.24,
+      "openInterestBase": 155.10868,
+      "volume24hUsd": 4159413.98,
       "fundingHistory": [
-        {
-          "ts": 1797152400,
-          "rate": -0.000005820769997387999
-        },
-        {
-          "ts": 1797156000,
-          "rate": -0.0000055446275835720005
-        },
-        {
-          "ts": 1797159600,
-          "rate": -0.000005262837476651999
-        },
-        {
-          "ts": 1797163200,
-          "rate": -0.00000503929101366
-        },
-        {
-          "ts": 1797166800,
-          "rate": -0.0000048529144200599995
-        },
-        {
-          "ts": 1797170400,
-          "rate": -0.000004666486055184
-        },
-        {
-          "ts": 1797174000,
-          "rate": -0.00000448016123286
-        },
-        {
-          "ts": 1797177600,
-          "rate": -0.00000430201080828
-        },
-        {
-          "ts": 1797181200,
-          "rate": -0.0000041282691664320005
-        },
-        {
-          "ts": 1797184800,
-          "rate": -0.000003954480401699999
-        },
         {
           "ts": 1797188400,
           "rate": -0.0000037807337578320003
@@ -1120,82 +617,451 @@
         },
         {
           "ts": 1797408000,
-          "rate": 0.0000015393808372319999
+          "rate": 0.0000027708572610720002
+        },
+        {
+          "ts": 1797411600,
+          "rate": 0.0000011415525113880002
+        },
+        {
+          "ts": 1797415200,
+          "rate": -0.0000046489698008280006
+        },
+        {
+          "ts": 1797418800,
+          "rate": -0.000009280961692308
+        },
+        {
+          "ts": 1797422400,
+          "rate": -0.000013905615221387997
+        },
+        {
+          "ts": 1797426000,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797429600,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797433200,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797436800,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797440400,
+          "rate": -0.000017123287643999997
+        },
+        {
+          "ts": 1797444000,
+          "rate": -0.000017123287643999997
         }
       ],
-      "carryScore": 21
+      "carryScore": 100
     },
     {
       "symbol": "SOL-PERP",
-      "venue": "Phoenix",
+      "venue": "Jupiter",
       "marketIndex": null,
-      "markPrice": 55.74,
-      "indexPrice": 55.69,
-      "spotPrice": 55.69,
+      "mint": "So11111111111111111111111111111111111111112",
+      "markPrice": 53.91680012,
+      "indexPrice": 53.83,
+      "spotPrice": 53.83,
       "spotSource": "coingecko",
-      "basisBps": 8.98,
+      "basisBps": 16.12,
       "fundingRateHourly": null,
       "fundingRateApr": null,
-      "rateMechanism": "funding",
-      "carryRateHourly": null,
-      "carryRateApr": null,
-      "carryDirection": null,
-      "openInterestUsd": null,
-      "openInterestLongUsd": null,
-      "openInterestShortUsd": null,
-      "openInterestBase": null,
-      "volume24hUsd": 1304201.2,
-      "fundingHistory": [],
-      "carryScore": null,
-      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
-    },
-    {
-      "symbol": "ETH-PERP",
-      "venue": "Phoenix",
-      "marketIndex": null,
-      "markPrice": 1395.1,
-      "indexPrice": 1394.77,
-      "spotPrice": 1394.77,
-      "spotSource": "coingecko",
-      "basisBps": 2.37,
-      "fundingRateHourly": null,
-      "fundingRateApr": null,
-      "rateMechanism": "funding",
-      "carryRateHourly": null,
-      "carryRateApr": null,
-      "carryDirection": null,
-      "openInterestUsd": null,
-      "openInterestLongUsd": null,
-      "openInterestShortUsd": null,
-      "openInterestBase": null,
-      "volume24hUsd": 897223.18,
-      "fundingHistory": [],
-      "carryScore": null,
-      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000014,
+      "borrowRateShortHourly": 0.000005,
+      "borrowRateLongApr": 12.26,
+      "borrowRateShortApr": 4.38,
+      "borrowUtilizationLongPct": 7.45,
+      "borrowUtilizationShortPct": 47.35,
+      "carryRateHourly": 0.000014,
+      "carryRateApr": 12.26,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 23807697.36,
+      "openInterestLongUsd": 19697796.32,
+      "openInterestShortUsd": 4109901.04,
+      "openInterestBase": 441563.618486,
+      "volume24hUsd": 81090395.03,
+      "priceChange24hPct": -3.2439483837583154,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.000014
+        }
+      ],
+      "carryScore": 79
     },
     {
       "symbol": "BTC-PERP",
-      "venue": "Phoenix",
+      "venue": "Jupiter",
       "marketIndex": null,
-      "markPrice": 44557,
-      "indexPrice": 44538,
-      "spotPrice": 44538,
+      "mint": "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh",
+      "markPrice": 43339.70947955,
+      "indexPrice": 43305,
+      "spotPrice": 43305,
       "spotSource": "coingecko",
-      "basisBps": 4.27,
+      "basisBps": 8.02,
       "fundingRateHourly": null,
       "fundingRateApr": null,
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000014,
+      "borrowRateShortHourly": 0.000005,
+      "borrowRateLongApr": 12.26,
+      "borrowRateShortApr": 4.38,
+      "borrowUtilizationLongPct": 17.11,
+      "borrowUtilizationShortPct": 47.35,
+      "carryRateHourly": 0.000014,
+      "carryRateApr": 12.26,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 15521540.95,
+      "openInterestLongUsd": 11919471.53,
+      "openInterestShortUsd": 3602069.41,
+      "openInterestBase": 358.13671,
+      "volume24hUsd": 49306059.79,
+      "priceChange24hPct": -4.28353622004138,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.000014
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.000014
+        }
+      ],
+      "carryScore": 86
+    },
+    {
+      "symbol": "ETH-PERP",
+      "venue": "Jupiter",
+      "marketIndex": null,
+      "mint": "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs",
+      "markPrice": 1341.06099305,
+      "indexPrice": 1338.41,
+      "spotPrice": 1338.41,
+      "spotSource": "coingecko",
+      "basisBps": 19.81,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "borrow",
+      "borrowRateLongHourly": 0.000011999999999999999,
+      "borrowRateShortHourly": 0.000005,
+      "borrowRateLongApr": 10.51,
+      "borrowRateShortApr": 4.38,
+      "borrowUtilizationLongPct": 4,
+      "borrowUtilizationShortPct": 47.35,
+      "carryRateHourly": 0.000011999999999999999,
+      "carryRateApr": 10.51,
+      "carryDirection": "both-pay-pool",
+      "openInterestUsd": 2767200.66,
+      "openInterestLongUsd": 1911996.68,
+      "openInterestShortUsd": 855203.98,
+      "openInterestBase": 2063.441313,
+      "volume24hUsd": 10449408.18,
+      "priceChange24hPct": -4.250282440939503,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000013
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.000013
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.000011999999999999999
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.000011999999999999999
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.000011999999999999999
+        }
+      ],
+      "carryScore": 71
+    },
+    {
+      "symbol": "GBP-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "FNCNNdBKjM2noAsEZsYbTRX2kXT1T4ig1CV2bjXTimAY",
+      "tickerId": "GBP/USD[USDC-USDC]",
+      "markPrice": 1.274575,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000011415525114168001,
+      "fundingRateApr": -10,
+      "fundingIntervalMin": 60,
       "rateMechanism": "funding",
-      "carryRateHourly": null,
-      "carryRateApr": null,
-      "carryDirection": null,
-      "openInterestUsd": null,
-      "openInterestLongUsd": null,
-      "openInterestShortUsd": null,
-      "openInterestBase": null,
-      "volume24hUsd": 11186440.38,
-      "fundingHistory": [],
-      "carryScore": null,
-      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000011415525114168001,
+      "carryRateApr": -10,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 7416758.53,
+      "openInterestLongUsd": 2550644.06,
+      "openInterestShortUsd": 4866114.46,
+      "openInterestBase": 5819005.178609,
+      "volume24hUsd": 62223165.63,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": -3.3548501663999996e-7
+        },
+        {
+          "ts": 1797287221,
+          "rate": -0.00001105010751366
+        },
+        {
+          "ts": 1797353126,
+          "rate": -0.000011050899520392
+        },
+        {
+          "ts": 1797408039,
+          "rate": -0.00001117755462456
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.000011415525114168001
+        }
+      ],
+      "carryScore": 50
+    },
+    {
+      "symbol": "AUD-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "C54H1AwSVGfFUFSwemcnzXTf6ZnWvDrHMnuqVMRXTH97",
+      "tickerId": "AUD/USD[USDC-USDC]",
+      "markPrice": 0.63864,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000011415525114168001,
+      "fundingRateApr": -10,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000011415525114168001,
+      "carryRateApr": -10,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 5340097.14,
+      "openInterestLongUsd": 467677.71,
+      "openInterestShortUsd": 4872419.42,
+      "openInterestBase": 8361670.328194,
+      "volume24hUsd": 49570017.72,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": -0.000001757807299296
+        },
+        {
+          "ts": 1797287221,
+          "rate": -0.000011372804924147999
+        },
+        {
+          "ts": 1797353126,
+          "rate": -0.000011085699417696
+        },
+        {
+          "ts": 1797408039,
+          "rate": -0.000010831862390112
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.000011415525114168001
+        }
+      ],
+      "carryScore": 57
+    },
+    {
+      "symbol": "XAG-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "F5EW8CrjYkksMvhm8nWBNY9HepUGLLqcXiq5tRftRPX2",
+      "tickerId": "XAG/USD[USDC-USDC]",
+      "markPrice": 42.135,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.000011415525114168001,
+      "fundingRateApr": -10,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.000011415525114168001,
+      "carryRateApr": -10,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 389639.53,
+      "openInterestLongUsd": 12817.87,
+      "openInterestShortUsd": 376821.66,
+      "openInterestBase": 9247.407841,
+      "volume24hUsd": 2851011.33,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000007066372242996
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.0000074823730702199995
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.0000073343297674799995
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.000006349215298212
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.000011415525114168001
+        }
+      ],
+      "carryScore": 64
+    },
+    {
+      "symbol": "USDCAD-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "EERJDS82NSTazRF9jFdCGUTL6tBPg9FXe1yy7jvuS9V7",
+      "tickerId": "USD/CAD[USDC-USDC]",
+      "markPrice": 1.4480799,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.000010922730312276001,
+      "fundingRateApr": 9.57,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.000010922730312276001,
+      "carryRateApr": 9.57,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 7735705.81,
+      "openInterestLongUsd": 3955836.25,
+      "openInterestShortUsd": 3779869.56,
+      "openInterestBase": 5342043.498119,
+      "volume24hUsd": 203198115.56,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000003501545671152
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.000011315488463496
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.0000112066648857
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.000010922803941312
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.000010922730312276001
+        }
+      ],
+      "carryScore": 43
+    },
+    {
+      "symbol": "USDMXN-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "73LP1hqW5fphVvwX2HrwcHfLce1fLRvS1axH4GqVYNCp",
+      "tickerId": "USD/MXN[USDC-USDC]",
+      "markPrice": 19.96297,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": -0.0000105222073356,
+      "fundingRateApr": -9.22,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": -0.0000105222073356,
+      "carryRateApr": -9.22,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 8920324.62,
+      "openInterestLongUsd": 4700740.07,
+      "openInterestShortUsd": 4219584.55,
+      "openInterestBase": 446843.561729,
+      "volume24hUsd": 13428484.67,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": -0.000011415513384576
+        },
+        {
+          "ts": 1797287221,
+          "rate": -0.000011373592700304
+        },
+        {
+          "ts": 1797353126,
+          "rate": -0.000011078366547671999
+        },
+        {
+          "ts": 1797408039,
+          "rate": -0.000011020539317652
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.0000105222073356
+        }
+      ],
+      "carryScore": 36
     },
     {
       "symbol": "USDJPY-PERP",
@@ -1203,25 +1069,25 @@
       "marketIndex": null,
       "poolId": "6WAqfHvHPixPNMUUUwK4ZiiUkQXe9X87smprTPR3rPqH",
       "tickerId": "USD/JPY[USDC-USDC]",
-      "markPrice": 162.095,
+      "markPrice": 162.2455,
       "indexPrice": null,
       "spotPrice": null,
       "spotSource": null,
       "basisBps": null,
-      "fundingRateHourly": -9.86409170568e-7,
-      "fundingRateApr": -0.86,
+      "fundingRateHourly": -0.000007308779795783999,
+      "fundingRateApr": -6.4,
       "fundingIntervalMin": 60,
       "rateMechanism": "funding",
       "netRateLongHourly": null,
       "netRateShortHourly": null,
-      "carryRateHourly": -9.86409170568e-7,
-      "carryRateApr": -0.86,
+      "carryRateHourly": -0.000007308779795783999,
+      "carryRateApr": -6.4,
       "carryDirection": "short-pays-long",
-      "openInterestUsd": 11847423.59,
+      "openInterestUsd": 11637525.3,
       "openInterestLongUsd": 4969810.48,
-      "openInterestShortUsd": 6877613.11,
-      "openInterestBase": 73089.383305,
-      "volume24hUsd": 41802735.29,
+      "openInterestShortUsd": 6667714.83,
+      "openInterestBase": 71727.877214,
+      "volume24hUsd": 41427887.7,
       "fundingHistory": [
         {
           "ts": 1797287221,
@@ -1234,9 +1100,13 @@
         {
           "ts": 1797408039,
           "rate": -9.86409170568e-7
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.000007308779795783999
         }
       ],
-      "carryScore": 14
+      "carryScore": 29
     },
     {
       "symbol": "EUR-PERP",
@@ -1244,25 +1114,25 @@
       "marketIndex": null,
       "poolId": "DLX3Aa17ebmyRp6Paxe16wn3QYtNVqdNH9AM9ZKLScfy",
       "tickerId": "EUR/USD[USDC-USDC]",
-      "markPrice": 1.07388,
+      "markPrice": 1.06669,
       "indexPrice": null,
       "spotPrice": null,
       "spotSource": null,
       "basisBps": null,
-      "fundingRateHourly": 5.87385175464e-7,
-      "fundingRateApr": 0.51,
+      "fundingRateHourly": -0.0000071924843954159995,
+      "fundingRateApr": -6.3,
       "fundingIntervalMin": 60,
       "rateMechanism": "funding",
       "netRateLongHourly": null,
       "netRateShortHourly": null,
-      "carryRateHourly": 5.87385175464e-7,
-      "carryRateApr": 0.51,
-      "carryDirection": "long-pays-short",
-      "openInterestUsd": 10926140.67,
-      "openInterestLongUsd": 5412178.95,
-      "openInterestShortUsd": 5513961.72,
-      "openInterestBase": 10174452.145753,
-      "volume24hUsd": 12066897.82,
+      "carryRateHourly": -0.0000071924843954159995,
+      "carryRateApr": -6.3,
+      "carryDirection": "short-pays-long",
+      "openInterestUsd": 6407245.3,
+      "openInterestLongUsd": 893923.57,
+      "openInterestShortUsd": 5513321.72,
+      "openInterestBase": 6006661.070158,
+      "volume24hUsd": 11219996.94,
       "fundingHistory": [
         {
           "ts": 1797287221,
@@ -1275,6 +1145,100 @@
         {
           "ts": 1797408039,
           "rate": 5.87385175464e-7
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.0000071924843954159995
+        }
+      ],
+      "carryScore": 21
+    },
+    {
+      "symbol": "WTI-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "ZTn3eszWBDc96ryfYdmDZYd6cuaZ8WxfSCSG8GJnQ8d",
+      "tickerId": "WTI/USD[USDC-USDC]",
+      "markPrice": 78.155,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.000006371371168452001,
+      "fundingRateApr": 5.58,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.000006371371168452001,
+      "carryRateApr": 5.58,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 2017741.57,
+      "openInterestLongUsd": 1405245.66,
+      "openInterestShortUsd": 612495.91,
+      "openInterestBase": 25817.178319,
+      "volume24hUsd": 3253727.21,
+      "fundingHistory": [
+        {
+          "ts": 1797287221,
+          "rate": -0.000002757338457912
+        },
+        {
+          "ts": 1797408039,
+          "rate": -0.000002402539536744
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.000006371371168452001
+        }
+      ],
+      "carryScore": 14
+    },
+    {
+      "symbol": "USDCHF-PERP",
+      "venue": "GMX",
+      "marketIndex": null,
+      "poolId": "CF5KBpj9C3ZP4UnRBaaMbKghCyFGoUDVqAVfxu1ikZho",
+      "tickerId": "USD/CHF[USDC-USDC]",
+      "markPrice": 0.873825,
+      "indexPrice": null,
+      "spotPrice": null,
+      "spotSource": null,
+      "basisBps": null,
+      "fundingRateHourly": 0.0000054164080755,
+      "fundingRateApr": 4.74,
+      "fundingIntervalMin": 60,
+      "rateMechanism": "funding",
+      "netRateLongHourly": null,
+      "netRateShortHourly": null,
+      "carryRateHourly": 0.0000054164080755,
+      "carryRateApr": 4.74,
+      "carryDirection": "long-pays-short",
+      "openInterestUsd": 8141453.21,
+      "openInterestLongUsd": 4766938.91,
+      "openInterestShortUsd": 3374514.29,
+      "openInterestBase": 9317029.388908,
+      "volume24hUsd": 68985146.68,
+      "fundingHistory": [
+        {
+          "ts": 1797224401,
+          "rate": 0.000003198405677292
+        },
+        {
+          "ts": 1797287221,
+          "rate": 0.000004976038601567999
+        },
+        {
+          "ts": 1797353126,
+          "rate": 0.0000045033184137959996
+        },
+        {
+          "ts": 1797408039,
+          "rate": 0.00000429933644082
+        },
+        {
+          "ts": 1797447248,
+          "rate": 0.0000054164080755
         }
       ],
       "carryScore": 7
@@ -1285,25 +1249,25 @@
       "marketIndex": null,
       "poolId": "EatSc7mNnGBa1VoSq867bZntWJFYFmj51u9X3tCLRLRb",
       "tickerId": "NZD/USD[USDC-USDC]",
-      "markPrice": 0.533905,
+      "markPrice": 0.5320075,
       "indexPrice": null,
       "spotPrice": null,
       "spotSource": null,
       "basisBps": null,
-      "fundingRateHourly": -2.50023654e-9,
-      "fundingRateApr": 0,
+      "fundingRateHourly": -0.0000031919877432000004,
+      "fundingRateApr": -2.8,
       "fundingIntervalMin": 60,
       "rateMechanism": "funding",
       "netRateLongHourly": null,
       "netRateShortHourly": null,
-      "carryRateHourly": -2.50023654e-9,
-      "carryRateApr": 0,
+      "carryRateHourly": -0.0000031919877432000004,
+      "carryRateApr": -2.8,
       "carryDirection": "short-pays-long",
-      "openInterestUsd": 10046828.51,
-      "openInterestLongUsd": 4967454.15,
+      "openInterestUsd": 7703567.4,
+      "openInterestLongUsd": 2624193.04,
       "openInterestShortUsd": 5079374.36,
-      "openInterestBase": 18817633.306148,
-      "volume24hUsd": 59941114.78,
+      "openInterestBase": 14480185.703374,
+      "volume24hUsd": 60319566.73,
       "fundingHistory": [
         {
           "ts": 1797287221,
@@ -1316,9 +1280,85 @@
         {
           "ts": 1797408039,
           "rate": -2.50023654e-9
+        },
+        {
+          "ts": 1797447248,
+          "rate": -0.0000031919877432000004
         }
       ],
       "carryScore": 0
+    },
+    {
+      "symbol": "SOL-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 53.09,
+      "indexPrice": 53.83,
+      "spotPrice": 53.83,
+      "spotSource": "coingecko",
+      "basisBps": -137.47,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 1504006.5,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+    },
+    {
+      "symbol": "ETH-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 1315.2,
+      "indexPrice": 1338.41,
+      "spotPrice": 1338.41,
+      "spotSource": "coingecko",
+      "basisBps": -173.41,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 5079841.24,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
+    },
+    {
+      "symbol": "BTC-PERP",
+      "venue": "Phoenix",
+      "marketIndex": null,
+      "markPrice": 42694,
+      "indexPrice": 43305,
+      "spotPrice": 43305,
+      "spotSource": "coingecko",
+      "basisBps": -141.09,
+      "fundingRateHourly": null,
+      "fundingRateApr": null,
+      "rateMechanism": "funding",
+      "carryRateHourly": null,
+      "carryRateApr": null,
+      "carryDirection": null,
+      "openInterestUsd": null,
+      "openInterestLongUsd": null,
+      "openInterestShortUsd": null,
+      "openInterestBase": null,
+      "volume24hUsd": 12263258.86,
+      "fundingHistory": [],
+      "carryScore": null,
+      "note": "funding/OI are WebSocket-only on Phoenix and unreachable from this sandbox; mark+volume from 1h candles"
     }
   ]
 }
